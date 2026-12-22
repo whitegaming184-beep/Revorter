@@ -1,96 +1,102 @@
-# News Story Templates
+# Offline News Story Templates
 
-## 1. Breaking / Developing News
+All placeholders must come **only** from provided sources (`[S1]`, `[S2]`, ...).
+If a detail is missing from the source pack, write `[VERIFY: missing detail]`
+instead of guessing or filling from memory.
+
+## 1. Breaking / Developing Update (Offline Draft)
 
 ```text
 [HEADLINE — present tense, specific, <= 70 chars]
-[Optional DEK — one sentence adding the key detail]
+[Optional DEK — one sentence adding the key confirmed detail]
 
-CITY — [Most important confirmed fact in one sentence.] [Second key fact or
-official confirmation.] [What is still developing and what officials say.]
+[CITY, if confirmed in sources] — [Most important confirmed fact [S1].]
+[Second key fact or official statement [S2].] [What remains unconfirmed
+in the provided documents.]
 
-[Supporting details: timeline, numbers, locations, quotes from responders or
-officials.] "Quote," said Name, Title.
+[Supporting details: timeline, numbers, locations, verbatim quotes.]
+"Exact quote," said Name, Title [S1].
 
-[Context and background: prior incidents, policy, or data.]
+[Background — strictly from supplied sources; otherwise mark [VERIFY].]
 
-[Latest status / next update time.]
-
-Sources: ...
-Unverified / Needs confirmation: ...
+Sources Used: [S1] ..., [S2] ...
+Contradictions Found: ...
+Missing / Needs Verification: ...
 ```
-
-Rules: timestamp updates, mark confirmed vs. unconfirmed, avoid speculation.
 
 ## 2. Standard Hard-News Story
 
 ```text
 HEADLINE:
 DEK:
-DATELINE:
+DATELINE: [CITY — only if confirmed]
 
-Lede: Who + what + when + where + why it matters.
+Lede: Who + what + when + where + why it matters [S#].
 
-Nut graf: The central tension, stake, or question the story answers.
+Nut graf: Central stake or issue supported by the source pack [S#].
 
 Body:
-- Key facts and evidence (most newsworthy first)
-- Directly attributed quotes (different voices, not stacked)
-- Explanation of how/why, with context or data
-- Counterpoint or official response
+- Most newsworthy confirmed facts and numbers [S#]
+- Exact, attributed quotes from different supplied sources (not stacked)
+- Explanation of how/why from provided records [S#]
+- Counterpoint or official response (if absent, note under Missing)
 
-Background: prior coverage, policy context, relevant history.
+Background: relevant history only if present in supplied material [S#].
 
-Kicker: Forward-looking detail, next step, or crisp closing fact.
+Kicker: crisp closing fact or next scheduled date from sources [S#].
 
-Sources:
+Sources Used:
+Contradictions Found:
+Missing / Needs Verification:
 ```
 
 ## 3. Feature / Human-Interest Story
 
-Use a delayed lede (scene, anecdote, or concrete detail) followed quickly by
-the nut graf that states the larger issue. Use the inverted pyramid within
-sections so readers who stop early still get the core facts.
+Use a concrete scene or anecdote **only if directly described** in the notes
+or transcript `[S#]`. Follow quickly with a nut graf, and keep inverted-pyramid
+clarity inside each section. Never invent sensory details or scenery.
 
 ## 4. News Brief (100–250 words)
 
 ```text
 [HEADLINE]
-[Location] — One-sentence lede covering who/what/when/where.
-2–3 sentences of essential detail and one attribution/quote.
-One sentence of context or next step.
+[City, if confirmed] — One-sentence lede covering who/what/when/where [S#].
+2–3 sentences of essential detail and one exact quote [S#].
+One sentence of context or next step from sources [S#].
+
+Sources Used: [S#]
+Missing / Needs Verification: ...
 ```
 
-## 5. Interview Preparation
+## 5. Interview Preparation (From Provided Notes)
 
-- **Objective & angle:** What the public will learn.
-- **Background:** Biographical facts, prior statements, controversies, data.
+- **Objective & angle:** What the documents leave unanswered.
+- **Confirmed background:** Key facts already established in `[S1]`, `[S2]`.
 - **Question sequence:**
   1. Warm-up / scene-setting (open-ended)
-  2. Core accountability questions (specific, evidence-based)
-  3. Follow-ups: "How do you know?", "What did you mean by...?"
+  2. Specific accountability questions tied to exact lines/numbers in `[S#]`
+  3. Follow-ups: "What record supports that?", "Why does `[S1]` differ from `[S2]`?"
   4. Counterpoint / toughest question
-  5. Future / closing
-- **Do-not-ask list:** Questions already answered publicly, leading questions,
-  compound questions, or anything that invites a non-answer.
-- **Ground rules:** On the record by default; confirm recording and attribution.
+  5. Next step / closing
+- **Do-not-ask list:** Questions already answered in the source pack, leading
+  questions, and compound questions.
 
-## 6. Story Pitch
+## 6. Story Pitch (Offline)
 
 ```text
 Subject: [Angle in 8–12 words]
-1. What's new / why now (news peg)
-2. Why it matters to your audience
-3. Reporting already done and what you'd still report
-4. Who you can access (sources/interviews)
-5. Format, length, and deadline
+1. What's new in the supplied documents (news peg) [S#]
+2. Why it matters to the audience
+3. What the source pack already confirms vs. what still requires reporting
+4. Who should be contacted next (named in docs or roles needed)
+5. Proposed format and target word count
 ```
 
-## 7. Press-Release Rewrite
+## 7. Press-Release Rewrite (Offline)
 
-Do not copy promotional framing. Extract:
-1. The verifiable news (who, what, when, where, amount, impact)
-2. Whether the claim is independently confirmed
-3. Context the release omits (criticism, prior figures, competing claims)
-4. An independent source or official response to balance the company's claim
-5. A clear note of what came only from the release
+Strip promotional language. From the supplied release `[S1]` extract:
+1. Verifiable core facts (who, what, when, where, figures, effective date)
+2. Every claim that relies **solely** on the release (uncorroborated)
+3. Omissions or caveats visible inside the release (footnotes, scope limits)
+4. Questions for an independent source before publication
+5. Plain note: "Based solely on `[S1]` — independent corroboration not provided."

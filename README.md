@@ -1,153 +1,84 @@
-# news-reporter
+# revorter — Offline Edition (`news-reporter-offline`)
 
-[![Skill](https://img.shields.io/badge/type-Antigravity%20Skill-blue)](#)
-[![Style](https://img.shields.io/badge/default%20style-AP-green)](#)
+A **100% offline, self-contained** companion skill to `news-reporter` for
+drafting, editing, pitching, and fact-checking news strictly from
+**user-provided notes, transcripts, documents, and local files** — with zero
+web search, zero internet access, and zero external API calls.
 
-An **Antigravity agent skill** that turns your agent into a rigorous,
-deadline-minded news reporter: it scopes an assignment, gathers facts from
-primary sources, verifies claims across multiple independent sources, then
-writes clean copy in inverted-pyramid structure with attribution and a
-sources list — and refuses to fabricate quotes, statistics, or events.
+## Online vs. Offline Edition
 
-## What it does
-
-| Capability | Detail |
-| :--- | :--- |
-| **Story formats** | Breaking/developing news, standard hard-news stories, features, news briefs, interviews, story pitches, press-release rewrites |
-| **Verification** | Cross-check names, titles, dates, locations, figures, quotes; distinguish fact / allegation / claim / opinion |
-| **Sourcing** | Tiered sourcing (primary → wire/major outlet → secondary/press release); anonymous-source rules |
-| **Structure** | Headline, dek, dateline, lede, nut graf, body, background, kicker — inverted pyramid throughout |
-| **Ethics & legal** | Pre-publication fact-check checklist; defamation, privacy, court-reporting, embargo, and conflict-of-interest flags |
-| **Honesty guardrails** | Never invents quotes/sources/data; ends stories with an "Unverified / Needs confirmation" note when facts can't be confirmed |
+| Feature | Online (`SKILL.md` at repo root) | Offline (`offline/SKILL.md`) |
+| :--- | :--- | :--- |
+| Internet / web search | Uses web tools when available | **Never** — strictly local/pasted sources |
+| Source citation | Outlet name, date, and URL | Short source tags (`[S1]`, `[S2]`, filename/page/line) |
+| Background context | Can look up & corroborate online | Only from supplied sources; gaps marked `[VERIFY: ...]` |
+| Contradiction check | Cross-checks external outlets | Audits discrepancies across provided files |
+| Standalone folder | Repo root | Self-contained `offline/` folder |
 
 ## How it works
 
-The skill is a set of instructions (progressive disclosure), not code. The agent loads only `SKILL.md` into context and consults the reference files only when needed, which keeps token usage low.
-
-```mermaid
-flowchart LR
-    A["User asks for news work"] --> B["Agent reads skill description,\nactivates news-reporter"]
-    B --> C["SKILL.md workflow loads:\nscope -> gather -> verify -> write"]
-    C --> D["references/story-templates.md\n(only if a template is needed)"]
-    C --> E["references/ethics-and-verification.md\n(only if verification/legal detail is needed)"]
-    C --> F["Agent writes story:\ninverted pyramid + attribution\n+ Sources list + unconfirmed flags"]
-```
-
-The workflow inside `SKILL.md` runs in this order:
-
-1. **Scope the assignment** — beat, news peg, geography, format, audience, tone, length, deadline.
-2. **Gather facts** — prefer primary sources (official statements, filings, government data, direct interviews), then wire services for corroboration; record source name, date, URL, and key numbers for every material claim.
-3. **Verify before writing** — cross-check against at least two independent sources where possible.
-4. **Build the story** — inverted pyramid; answer who/what/when/where/why/how early.
-5. **Write clean copy** — short sentences, active voice, concrete verbs, AP-style defaults.
-6. **Self-edit** — lede answers "so what?", quotes exact and attributed, numbers add up.
-7. **Flag gaps** — an explicit "Unverified / Needs confirmation" note when anything material is unconfirmed.
+1. **Inventory sources** — assigns `[S1]`, `[S2]`, ... tags to every file,
+   transcript, note, or press release you supply.
+2. **Scope the assignment** — confirms format, length, tone, and style (AP by
+   default).
+3. **Extract & cross-check locally** — verifies names, dates, quotes, and math
+   across your documents and logs contradictions.
+4. **Draft inverted-pyramid copy** — answers 5W1H strictly from supplied facts,
+   using exact verbatim quotes and inline `[S#]` tags.
+5. **Audit every sentence** — removes assumptions and outside-memory fill-ins.
+6. **Report gaps** — ends with **Sources Used**, **Contradictions Found**, and
+   **Missing / Needs Verification**.
 
 ## Repository layout
 
 ```text
-news-reporter/
+offline/
 ├── README.md                            # This file
-├── SKILL.md                             # Required skill entrypoint (frontmatter + workflow)
+├── SKILL.md                             # Offline entrypoint (name: news-reporter-offline)
 └── references/
-    ├── story-templates.md               # Templates: breaking, hard news, feature, brief,
-    │                                    #   interview prep, pitch, press-release rewrite
-    └── ethics-and-verification.md       # Fact-check checklist, sourcing tiers,
-                                         #   anonymous sources, legal/ethical flags
+    ├── story-templates.md               # Offline templates using [S#] citations
+    └── ethics-and-verification.md       # Offline checklist, contradiction log, legal flags
 ```
 
 ## Installation
 
-### Option A — Global install (all workspaces on your machine)
+Copy the `offline/` folder and rename it to `news-reporter-offline` so it can
+live alongside the online skill without naming conflicts.
 
+**Global (all workspaces) — Windows PowerShell:**
 ```powershell
-git clone https://github.com/<your-username>/news-reporter.git
-Copy-Item -Recurse -Force .\news-reporter\ `
-  "$HOME\.gemini\config\skills\news-reporter"
+Copy-Item -Recurse -Force .\offline `
+  "$HOME\.gemini\config\skills\news-reporter-offline"
 ```
 
-On macOS/Linux:
-
+**Global — macOS/Linux:**
 ```bash
-git clone https://github.com/<your-username>/news-reporter.git
 mkdir -p ~/.gemini/config/skills
-cp -R news-reporter ~/.gemini/config/skills/
+cp -R offline ~/.gemini/config/skills/news-reporter-offline
 ```
 
-The skill is discovered automatically on the next conversation — no restart or
-registration needed.
-
-### Option B — Workspace install (single project, shareable via version control)
-
-```powershell
-git clone https://github.com/<your-username>/news-reporter.git
-Copy-Item -Recurse -Force .\news-reporter `
-  <your-project>\.agents\skills\news-reporter
-```
-
-Commit the `.agents/skills/news-reporter` folder so teammates get the skill automatically.
-
-### Option C — Package as a plugin (bundle with rules/hooks/MCP)
-
-```text
-plugins/news-reporter/
-├── plugin.json        # { "name": "news-reporter" }
-└── skills/
-    └── news-reporter/
-        ├── SKILL.md
-        └── references/...
-```
+**Workspace-only (single project):**
+Copy `offline/` to `<your-project>/.agents/skills/news-reporter-offline`.
 
 ## Usage
 
-Once installed, no command or slash-command is required. The skill activates
-automatically whenever your request matches its description — for example:
+Attach or paste your source material, then ask naturally:
 
-- "Write a 400-word news story on today's ECB rate decision."
-- "Turn this press release into a proper news article, balanced."
-- "Draft a breaking-news update on the stadium collapse, with confirmed facts only."
-- "Fact-check this draft headline and lede before we publish."
-- "Prepare interview questions for the transport secretary about the rail delay data."
-- "Pitch a feature angle on the local flooding response to a national editor."
-
-Example session:
-
-```text
-You:    Draft a news brief on this morning's court ruling, 200 words,
-        AP style, facts only.
-Agent:  [loads news-reporter skill]
-        [gathers facts from primary/court sources]
-        [verifies names, dates, figures]
-        [returns: HEADLINE / dateline / lede / 2-3 sentences /
-         one attributed quote / context line / Sources list /
-         "Unverified: ..." note if applicable]
-```
-
-## Extending it
-
-- Add an outlet-specific style reference (e.g. `references/ap-style.md`,
-  `references/bbc-style.md`) and link it from `SKILL.md`.
-- Add `scripts/` helpers (e.g. an RSS puller) if you want executable steps.
-- Add non-English variants under `references/` for multilingual reporting.
-
-## Troubleshooting
-
-| Symptom | Fix |
-| :--- | :--- |
-| Skill never activates | Confirm `SKILL.md` frontmatter has valid `name` and `description` YAML, and the folder sits inside `skills/` at a discovery root (`~/.gemini/config/skills/` or `.agents/skills/`) |
-| Activates for non-news requests | The `description` frontmatter is broad by design; narrow it (e.g. "only for journalistic story writing") |
-| Agent still fabricates details | The skill instructs verification but cannot access paywalled/primary sources it can't reach; supply source documents alongside the request |
+- "Using only the attached interview transcript and PDF, write a 350-word hard-news story."
+- "Turn this pasted press release into a balanced news brief and list every claim needing independent confirmation."
+- "Fact-check this draft article strictly against these three local memos."
+- "Prepare interview questions from these notes without assuming anything not in the text."
 
 ## Disclaimers
 
-> [!WARNING]
-> **Not a substitute for professional editorial and legal review.** This skill encodes journalistic best practices as instructions for an AI agent. It cannot guarantee factual accuracy of every output, does not replace an editor, a fact-checker, or legal counsel, and must not be the sole gate before publication in a professional newsroom.
-
-> [!CAUTION]
-> **AI-generated content risk.** Outputs are produced by a large language model and can contain errors, hallucinated details, or misleading framing even when the skill's no-fabrication rules are followed. Independently verify every name, date, quote, number, and claim against primary sources before publishing, syndicating, or acting on any story produced with this skill.
-
-> [!IMPORTANT]
-> **No affiliation or endorsement.** This is an independent, community skill. It is not affiliated with, endorsed by, or reviewed by any news outlet or standards body. "AP style" is referenced as a default writing convention only; the Associated Press has no involvement.
-
-> [!NOTE]
-> **Accountability stays with the publisher.** Legal and ethical responsibility for anything published using these workflows (defamation, privacy, embargo breaches, corrections) remains with the human publisher, not the tool. Use of the skill is at your own risk, with no warranty, express or implied.
+- **Offline means closed-world:** The skill cannot verify whether supplied
+  documents are authentic, current, or complete. It only checks internal
+  consistency against what you provide.
+- **AI error risk:** Large language models can still misread numbers, mix up
+  speakers, or slip outside facts into prose. Always review inline `[S#]`
+  citations and verify claims against primary evidence before publishing.
+- **Not legal or editorial advice:** Does not replace an editor, fact-checker,
+  or legal counsel. Responsibility for published content remains with the human
+  publisher.
+- **No affiliation:** Independent skill; "AP style" is referenced solely as a
+  writing convention. Provided as-is under the repository's MIT License.
